@@ -21,13 +21,13 @@ Choose the artifact that best fits your project.
 **Android (AAR)**
 
 ```gradle
-implementation("io.inji:pixelpass-aar:1.0.0-rc.2")
+implementation("io.inji:pixelpass-aar:1.0.0-rc.1")
 ```
 
 **JVM (JAR)**
 
 ```gradle
-implementation("io.inji:pixelpass-jar:1.0.0-rc.2")
+implementation("io.inji:pixelpass-jar:1.0.0-rc.1")
 ```
 
 ### Maven
@@ -38,7 +38,7 @@ implementation("io.inji:pixelpass-jar:1.0.0-rc.2")
 <dependency>
     <groupId>io.inji</groupId>
     <artifactId>pixelpass-aar</artifactId>
-    <version>1.0.0-rc.2</version>
+    <version>1.0.0-rc.1</version>
 </dependency>
 ```
 
@@ -48,12 +48,14 @@ implementation("io.inji:pixelpass-jar:1.0.0-rc.2")
 <dependency>
     <groupId>io.inji</groupId>
     <artifactId>pixelpass-jar</artifactId>
-    <version>1.0.0-rc.2</version>
+    <version>1.0.0-rc.1</version>
 </dependency>
 ```
 
 
 ## Compression
+
+> **Not yet released.** `compressorType` and Brotli are in `1.0.0-rc.2-SNAPSHOT`. The coordinates above point to `1.0.0-rc.1`, the latest published release, which has neither. Until `1.0.0-rc.2` is published, build from source to use Brotli.
 
 `generateQRCode` and `generateQRData` accept an optional `compressorType`: `"zlib"` (default) or `"brotli"`, case-insensitive. Any other value throws `IllegalArgumentException`.
 
@@ -66,7 +68,7 @@ implementation("io.inji:pixelpass-jar:1.0.0-rc.2")
 
 ### Brotli native libraries
 
-Brotli uses [Brotli4j](https://github.com/hyperxpro/Brotli4j) (`1.23.0`) on the JVM and [Brotli4Droid](https://central.sonatype.com/artifact/io.github.lukeaschenbrenner/Brotli4Droid) (`1.2.0`) on Android. Both load a native library. PixelPass declares only the Java part on the JVM, so zlib works everywhere without extra setup.
+Brotli uses [Brotli4j](https://github.com/hyperxpro/Brotli4j) (`1.24.0`) on the JVM and [Brotli4Droid](https://central.sonatype.com/artifact/io.github.lukeaschenbrenner/Brotli4Droid) (`1.2.0`) on Android. Both load a native library. The published POMs list the Java part for each platform (Brotli4j in the JAR, Brotli4Droid in the AAR), so zlib works everywhere without extra setup.
 
 If the native library cannot load, Brotli calls throw `UnsupportedOperationException` with the loader error as the cause. Zlib is unaffected.
 
@@ -86,14 +88,14 @@ The same command works in Windows PowerShell and in Linux and macOS shells. Andr
 Add the native for your OS and CPU, with the same version as `brotli4j`:
 
 ```kotlin
-runtimeOnly("com.aayushatharva.brotli4j:native-linux-x86_64:1.23.0") // or windows-x86_64, osx-aarch64, ...
+runtimeOnly("com.aayushatharva.brotli4j:native-linux-x86_64:1.24.0") // or windows-x86_64, osx-aarch64, ...
 ```
 
 #### Android
 
 Brotli4Droid bundles its native libraries, so no extra dependency is needed. Brotli encode and decode through `PixelPass` are verified on Android 15 (API 35) emulators with both 4 KB and 16 KB page sizes.
 
-Keep Brotli4Droid at `1.2.0` or newer. Versions `1.1.0` and `1.1.1` did not pass the instrumented tests on a 16 KB page-size emulator. Verification on physical devices and on ABIs other than the emulator's was done with an earlier version only, so re-run the instrumented tests on your target hardware.
+Keep Brotli4Droid at `1.2.0` or newer, and confirm the release bundles Brotli 1.2.1 or newer, since Brotli up to 1.2.0 is affected by CVE-2026-111497. Versions `1.1.0` and `1.1.1` did not pass the instrumented tests on a 16 KB page-size emulator. Verification on physical devices and on ABIs other than the emulator's was done with an earlier version only, so re-run the instrumented tests on your target hardware.
 
 Android unit tests run on the host JVM, so Brotli on Android is covered by instrumented tests. Run them with a device attached: `./gradlew :PixelPass:connectedDebugAndroidTest`.
 

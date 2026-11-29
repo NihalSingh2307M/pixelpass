@@ -67,7 +67,6 @@ function generateQRData(
   try {
     payload = cbor.encode(JSON.parse(data));
   } catch (e) {
-    console.error("Data is not JSON");
     payload = new TextEncoder().encode(data);
   }
 
